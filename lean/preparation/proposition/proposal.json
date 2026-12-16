@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f:\\mathbb{C}\\to\\mathbb{C}$ be complex differentiable everywhere and suppose that it is not a polynomial function.",
+      "id": "entire-nonpolynomial",
+      "lean_fragment": "  ∀ f : ℂ → ℂ, Differentiable ℂ f →\n    (¬ ∃ p : Polynomial ℂ, ∀ z : ℂ, f z = p.eval z) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A path to infinity is a continuous map $\\gamma:\\mathbb{R}\\to\\mathbb{C}$ with $|\\gamma(t)|\\to+\\infty$ as $t\\to+\\infty$. Only its restriction to $[0,\\infty)$ is relevant.",
+      "id": "escaping-path",
+      "lean_fragment": "    ∃ γ : ℝ → ℂ, Continuous γ ∧\n      Tendsto (fun t ↦ ‖γ t‖) atTop atTop ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个这样的 $f$，是否存在一条局部可求长且趋于无穷远的路径 $C$，使每个实数 $\\lambda>0$ 都满足",
+      "id": "one-path-all-exponents",
+      "lean_fragment": "    ∃ γ : ℝ → ℂ, Continuous γ ∧\n      Tendsto (fun t ↦ ‖γ t‖) atTop atTop ∧\n      erdos514IsArcLengthParametrized γ ∧\n      ∀ λ' : ℝ, 0 < λ' →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这里使用扩展非负弧长积分，在 $f$ 的零点取被积函数值 $+\\infty$。也可以将 $C$ 在 $[0,\\infty)$ 上按弧长参数化，再对参数积分。",
+      "id": "arclength",
+      "lean_fragment": "def erdos514IsArcLengthParametrized (γ : ℝ → ℂ) : Prop :=\n  ∀ a b : ℝ, 0 ≤ a → a ≤ b →\n    eVariationOn γ (Set.Icc a b) = ENNReal.ofReal (b - a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such $f$ admit one locally rectifiable path $C$ to infinity such that, for every real $\\lambda>0$,\n\n$$\n\\int_C |f(z)|^{-\\lambda}\\,|dz|<\\infty?\n$$\n\nThe integral is the extended nonnegative arc-length integral, with integrand $+\\infty$ at a zero of $f$. Equivalently, parameterize $C$ by arc length on $[0,\\infty)$ and integrate with respect to the parameter.",
+      "id": "inverse-power-integral",
+      "lean_fragment": "      erdos514IsArcLengthParametrized γ ∧\n      ∀ λ' : ℝ, 0 < λ' →\n        (∫⁻ t in Set.Ici (0 : ℝ), (ENNReal.ofReal (Real.rpow ‖f (γ t)‖ λ'))⁻¹) < ∞",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这里使用扩展非负弧长积分，在 $f$ 的零点取被积函数值 $+\\infty$。也可以将 $C$ 在 $[0,\\infty)$ 上按弧长参数化，再对参数积分。",
+      "id": "zero-value",
+      "lean_fragment": "      ∀ λ' : ℝ, 0 < λ' →\n        (∫⁻ t in Set.Ici (0 : ℝ), (ENNReal.ofReal (Real.rpow ‖f (γ t)‖ λ'))⁻¹) < ∞",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-23070883419d8ffabcd35370da97664e893cee7c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the same path before quantifying over exponents and models arc length by total variation. The unsigned note applies Wu’s theorem to a truncated log modulus and then takes a common tail to obtain the inverse-power integral.",
+      "credit": "Paul Erdős posed the common-path question in 1961. Alfred Huber proved the exponent-by-exponent result. Hayman and Lingham credit John L. Lewis, John Rossi and Allen Weitsman with the affirmative answer. An unsigned note shared by Przemek Chojecki gives a derivation using Jang-Mei Wu’s Theorem B.",
+      "motivation": "Huber gave an escape path for each positive exponent. Erdős asked whether a single path could make the whole family of inverse-power arc-length integrals finite.",
+      "statement": "A path to infinity is a continuous map $\\gamma:\\mathbb{R}\\to\\mathbb{C}$ with $|\\gamma(t)|\\to+\\infty$ as $t\\to+\\infty$. Only its restriction to $[0,\\infty)$ is relevant.\n\nDoes every such $f$ admit one locally rectifiable path $C$ to infinity such that, for every real $\\lambda>0$,\n\n$$\n\\int_C |f(z)|^{-\\lambda}\\,|dz|<\\infty?\n$$\n\nThe integral is the extended nonnegative arc-length integral, with integrand $+\\infty$ at a zero of $f$. Equivalently, parameterize $C$ by arc length on $[0,\\infty)$ and integrate with respect to the parameter.",
+      "title": "One escape path for all inverse-power integrals of a transcendental entire function"
+    },
+    "zh": {
+      "contribution": "Lean 陈述先选定一条路径，再量化所有正指数，并以总变差定义弧长参数。未署名笔记把 Wu 的定理用于截断的对数模长，再取对所有指数共同适用的尾段，得到所需的负幂积分。",
+      "credit": "Paul Erdős 于 1961 年提出共同路径问。Alfred Huber 证明了逐指数的结论。Hayman 与 Lingham 将肯定解答归功于 John L. Lewis、John Rossi 和 Allen Weitsman。Przemek Chojecki 分享的未署名笔记使用 Jang-Mei Wu 的定理 B 给出一个推导。",
+      "motivation": "Huber 为每个正指数给出一条逃逸路径。Erdős 追问能否选取同一条路径，使整个负幂族的弧长积分都有限。",
+      "statement": "趋于无穷远的路径是连续映射 $\\gamma:\\mathbb{R}\\to\\mathbb{C}$，满足 $t\\to+\\infty$ 时 $|\\gamma(t)|\\to+\\infty$。只用到它在 $[0,\\infty)$ 上的限制。\n\n对每个这样的 $f$，是否存在一条局部可求长且趋于无穷远的路径 $C$，使每个实数 $\\lambda>0$ 都满足\n\n$$\n\\int_C |f(z)|^{-\\lambda}\\,|dz|<\\infty?\n$$\n\n这里使用扩展非负弧长积分，在 $f$ 的零点取被积函数值 $+\\infty$。也可以将 $C$ 在 $[0,\\infty)$ 上按弧长参数化，再对参数积分。",
+      "title": "超越整函数沿同一条逃逸路径的所有负幂积分"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-130728-8D82-EntireFunctionHasOnePathForAllInversePowerIntegrals",
+  "review_scope": {
+    "boundary_cases": "The arc-length identity includes singleton intervals. The negative-time extension is irrelevant to both escape and integration. Positive exponents give the specified infinite integrand value at zeros.",
+    "correspondence": {
+      "conclusion": "Every admissible function has a fixed continuous locally rectifiable path tending to infinity on which all positive inverse-power arc-length integrals are finite.",
+      "correspondence": "Arc-length reparametrization of a continuous locally rectifiable escaping curve gives a continuous half-line witness. Escape makes the accumulated length unbounded. Constant extension before zero gives the real-domain function. Conversely, finite interval variation gives local rectifiability and equality to the interval length gives the required parameter measure.",
+      "definitions": "The manuscript describes escape by divergence of complex modulus and uses an extended nonnegative arc-length integral. Lean writes this through the norm limit, interval variation and half-line parameter integral.",
+      "hypotheses": "Both languages and Lean require complex differentiability everywhere and exclude equality to any complex polynomial function.",
+      "reviewer": "site-review-HpKZLUuYOsRyHXWXkXt3SNuT0pcs-lqzRaAmNl0_xF8",
+      "scope": "One independent question, IV.6.3. IV.6.1 and the neighboring length and maximum-modulus growth questions have separate statements. IV.6.2 permits an exponent-dependent path and is the cited antecedent.",
+      "source_statement": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, IV.6.3. The question opens “Does there exist a path C independent of λ so that for every λ > 0”."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses Differentiable, Polynomial.eval, Tendsto, eVariationOn, Real.rpow and the ENNReal lintegral. The equivalence is reviewed at the source and mathematical level.",
+    "domains": "The function and path values are complex, path time and exponents are real, and the integration domain is the nonnegative half-line. The integral takes values in the extended nonnegative reals.",
+    "nonvacuity": "The complex exponential is admissible. Its restriction to the positive real ray yields a common-path example with integral 1/λ for every λ>0.",
+    "preparer": "site-publication-23070883419d8ffabcd35370da97664e893cee7c",
+    "reviewer": "site-review-HpKZLUuYOsRyHXWXkXt3SNuT0pcs-lqzRaAmNl0_xF8",
+    "source_sha256": "0680e0d772f51326ad34dfb77351197c2207e4d4a39e7bd89245318664f1fbcf",
+    "target_digest": "8e9bfc60e4571b6ddcaf74f5f891a3abab04cc917ddc090b04de315f59e73b3f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, equation IV.6.3 immediately after Huber’s theorem.",
+    "path": "README.md",
+    "prior_credit": "Huber proved the exponent-by-exponent result. Erdős posed the common-path strengthening. Hayman and Lingham attribute the affirmative answer to Lewis, Rossi and Weitsman. A later unsigned note derives the result from Wu’s theorem.",
+    "revision": "23070883419d8ffabcd35370da97664e893cee7c",
+    "sha256": "0680e0d772f51326ad34dfb77351197c2207e4d4a39e7bd89245318664f1fbcf"
+  },
+  "source_digest": "0680e0d772f51326ad34dfb77351197c2207e4d4a39e7bd89245318664f1fbcf",
+  "sources": {
+    "README.md": {
+      "sha256": "0680e0d772f51326ad34dfb77351197c2207e4d4a39e7bd89245318664f1fbcf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter MeasureTheory\nopen scoped ENNReal\n\ndef erdos514IsArcLengthParametrized (γ : ℝ → ℂ) : Prop :=\n  ∀ a b : ℝ, 0 ≤ a → a ≤ b →\n    eVariationOn γ (Set.Icc a b) = ENNReal.ofReal (b - a)\n\ndef wishpool_target_prop : Prop :=\n  ∀ f : ℂ → ℂ, Differentiable ℂ f →\n    (¬ ∃ p : Polynomial ℂ, ∀ z : ℂ, f z = p.eval z) →\n    ∃ γ : ℝ → ℂ, Continuous γ ∧\n      Tendsto (fun t ↦ ‖γ t‖) atTop atTop ∧\n      erdos514IsArcLengthParametrized γ ∧\n      ∀ λ' : ℝ, 0 < λ' →\n        (∫⁻ t in Set.Ici (0 : ℝ), (ENNReal.ofReal (Real.rpow ‖f (γ t)‖ λ'))⁻¹) < ∞\n",
+    "state": "preparing",
+    "target_digest": "8e9bfc60e4571b6ddcaf74f5f891a3abab04cc917ddc090b04de315f59e73b3f"
+  },
+  "target_id": "proposition"
+}

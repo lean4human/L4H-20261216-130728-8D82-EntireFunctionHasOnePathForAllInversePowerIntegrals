@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8e9bfc60e4571b6ddcaf74f5f891a3abab04cc917ddc090b04de315f59e73b3f",
-      "source": {
-        "revision": "23070883419d8ffabcd35370da97664e893cee7c",
-        "path": "README.md",
-        "sha256": "0680e0d772f51326ad34dfb77351197c2207e4d4a39e7bd89245318664f1fbcf",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, equation IV.6.3 immediately after Huber’s theorem.",
-        "prior_credit": "Huber proved the exponent-by-exponent result. Erdős posed the common-path strengthening. Hayman and Lingham attribute the affirmative answer to Lewis, Rossi and Weitsman. A later unsigned note derives the result from Wu’s theorem."
-      },
       "reading": {
         "en": {
           "statement": "A path to infinity is a continuous map $\\gamma:\\mathbb{R}\\to\\mathbb{C}$ with $|\\gamma(t)|\\to+\\infty$ as $t\\to+\\infty$. Only its restriction to $[0,\\infty)$ is relevant.\n\nDoes every such $f$ admit one locally rectifiable path $C$ to infinity such that, for every real $\\lambda>0$,\n\n$$\n\\int_C |f(z)|^{-\\lambda}\\,|dz|<\\infty?\n$$\n\nThe integral is the extended nonnegative arc-length integral, with integrand $+\\infty$ at a zero of $f$. Equivalently, parameterize $C$ by arc length on $[0,\\infty)$ and integrate with respect to the parameter.",
@@ -35,7 +23,43 @@
           "title": "超越整函数沿同一条逃逸路径的所有负幂积分",
           "value": "形式化目标要求同一条路径上的弧长积分对整个负幂族都有限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The arc-length identity includes singleton intervals. The negative-time extension is irrelevant to both escape and integration. Positive exponents give the specified infinite integrand value at zeros.",
+        "correspondence": {
+          "conclusion": "Every admissible function has a fixed continuous locally rectifiable path tending to infinity on which all positive inverse-power arc-length integrals are finite.",
+          "correspondence": "Arc-length reparametrization of a continuous locally rectifiable escaping curve gives a continuous half-line witness. Escape makes the accumulated length unbounded. Constant extension before zero gives the real-domain function. Conversely, finite interval variation gives local rectifiability and equality to the interval length gives the required parameter measure.",
+          "definitions": "The manuscript describes escape by divergence of complex modulus and uses an extended nonnegative arc-length integral. Lean writes this through the norm limit, interval variation and half-line parameter integral.",
+          "hypotheses": "Both languages and Lean require complex differentiability everywhere and exclude equality to any complex polynomial function.",
+          "reviewer": "site-review-HpKZLUuYOsRyHXWXkXt3SNuT0pcs-lqzRaAmNl0_xF8",
+          "scope": "One independent question, IV.6.3. IV.6.1 and the neighboring length and maximum-modulus growth questions have separate statements. IV.6.2 permits an exponent-dependent path and is the cited antecedent.",
+          "source_statement": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, IV.6.3. The question opens “Does there exist a path C independent of λ so that for every λ > 0”."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses Differentiable, Polynomial.eval, Tendsto, eVariationOn, Real.rpow and the ENNReal lintegral. The equivalence is reviewed at the source and mathematical level.",
+        "domains": "The function and path values are complex, path time and exponents are real, and the integration domain is the nonnegative half-line. The integral takes values in the extended nonnegative reals.",
+        "evidence": {
+          "audit_sha256": "dddf01657d4b992c4278d4139810174e0f9c19f9cee8c9d64b2ba8c899c28ea9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d0a42c3d71cad40082ab5d8c259a6532ebe9a38762d2d3ccccd4c1ff038b5f8"
+        },
+        "nonvacuity": "The complex exponential is admissible. Its restriction to the positive real ray yields a common-path example with integral 1/λ for every λ>0.",
+        "preparer": "site-publication-23070883419d8ffabcd35370da97664e893cee7c",
+        "reviewer": "site-review-HpKZLUuYOsRyHXWXkXt3SNuT0pcs-lqzRaAmNl0_xF8",
+        "source_sha256": "0680e0d772f51326ad34dfb77351197c2207e4d4a39e7bd89245318664f1fbcf",
+        "target_digest": "8e9bfc60e4571b6ddcaf74f5f891a3abab04cc917ddc090b04de315f59e73b3f"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Some unsolved problems (1961), printed p. 249, Section IV, item 6, equation IV.6.3 immediately after Huber’s theorem.",
+        "path": "README.md",
+        "prior_credit": "Huber proved the exponent-by-exponent result. Erdős posed the common-path strengthening. Hayman and Lingham attribute the affirmative answer to Lewis, Rossi and Weitsman. A later unsigned note derives the result from Wu’s theorem.",
+        "revision": "23070883419d8ffabcd35370da97664e893cee7c",
+        "sha256": "0680e0d772f51326ad34dfb77351197c2207e4d4a39e7bd89245318664f1fbcf"
+      },
+      "state": "ready",
+      "target_digest": "8e9bfc60e4571b6ddcaf74f5f891a3abab04cc917ddc090b04de315f59e73b3f"
     }
   }
 }

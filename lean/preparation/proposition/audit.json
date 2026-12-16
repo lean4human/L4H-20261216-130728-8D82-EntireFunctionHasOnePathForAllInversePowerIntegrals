@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero, constants and finite-degree polynomials are excluded by the representation condition. The scope includes entire functions with zeros.",
+      "clause": "entire-nonpolynomial",
+      "conclusion": "These hypotheses delimit the functions required to admit the common path and therefore apply to the entire conclusion.",
+      "definitions": "Complex differentiability at every point is the entire-function condition. Polynomial representation means equality with evaluation on the whole complex plane.",
+      "dependencies": "The freeze imports Mathlib and directly uses complex differentiability, complex polynomial evaluation and pointwise equality.",
+      "hypotheses": "Differentiable ℂ f and the negated existence of a representing polynomial are exactly the two manuscript assumptions.",
+      "nonvacuity": "The complex exponential is an entire function outside the class of polynomial functions, so the hypotheses have instances.",
+      "quantifiers": "The outer universal quantifier ranges over every complex-to-complex function satisfying both hypotheses.",
+      "scope_and_credit": "Erdős's common-path question retains the entire nonpolynomial hypothesis of Huber's theorem as stated on p. 249.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any half-line witness extends continuously by its starting value on negative times. Escape on the positive end is preserved.",
+      "clause": "escaping-path",
+      "conclusion": "A continuous escaping path is a witness whose restriction to the nonnegative half-line is used for the length and integral.",
+      "definitions": "The norm on ℂ is modulus, and Tendsto atTop atTop expresses the divergence of that modulus along the positive parameter end.",
+      "dependencies": "The path clause uses the ordinary norm and topology of the complex plane and the real and norm-value atTop filters.",
+      "hypotheses": "The function assumptions remain upstream of the path quantifier. The path itself carries continuity and escape conditions.",
+      "nonvacuity": "The path t ↦ t in the complex plane gives a concrete continuous escaping path, including at the initial endpoint.",
+      "quantifiers": "For each admissible f the conclusion existentially chooses one continuous real-parameter path, with a limit as its parameter tends to positive infinity.",
+      "scope_and_credit": "The original path tends to infinity and gives no prescribed starting point. The real-parameter encoding expresses that same path requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes arbitrarily small positive exponents. The excluded exponent zero would measure the infinite total length of an escaping path.",
+      "clause": "one-path-all-exponents",
+      "conclusion": "One witness simultaneously satisfies finite inverse-power integrals for all positive real exponents.",
+      "definitions": "The same witness γ occurs in the escape property, the arc-length property and each member of the family of integrals.",
+      "dependencies": "The quantifier order and positivity guards are read directly from the frozen Lean declaration and both manuscript statements.",
+      "hypotheses": "Each λ′ must be positive. The assumption of entire nonpolynomial f is shared by the whole family.",
+      "nonvacuity": "For complex exponential and the positive real ray, the same ray gives the integral 1/λ′ for every positive exponent.",
+      "quantifiers": "The existential γ appears before the universal λ′, and the strict positivity test applies separately to every real λ′.",
+      "scope_and_credit": "Erdős's IV.6.3 moves the path choice outside the exponent quantifier. Huber's IV.6.2 supplies the exponent-by-exponent predecessor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a=b the variation and b−a are zero. Constant portions of the original parametrization have zero length and collapse under the length parameter.",
+      "clause": "arclength",
+      "conclusion": "An arc-length parametrization of the path has variation b−a on each such interval and turns the arc-length integral into a parameter integral.",
+      "definitions": "On an ordered interval eVariationOn is the supremum of sums of successive chord lengths. For a continuous plane path this is its arc length.",
+      "dependencies": "The definition uses Mathlib extended variation, Set.Icc and ENNReal.ofReal for the nonnegative length of a finite interval.",
+      "hypotheses": "The path is continuous and locally rectifiable on the nonnegative half-line. Escape forces its accumulated length to tend to infinity.",
+      "nonvacuity": "The positive real ray has length b−a on each interval. The reparametrization also allows rectifiable paths that retrace portions of their images.",
+      "quantifiers": "The variation identity applies to every finite closed interval with real endpoints satisfying 0 ≤ a ≤ b.",
+      "scope_and_credit": "Arc length implements the measure in Erdős's integral. Reparametrizing with accumulated length preserves the geometric path with its traversal multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lebesgue parameter integral accounts for possible singular behavior at zeros and for the full unbounded tail. The endpoint at t=0 is included.",
+      "clause": "inverse-power-integral",
+      "conclusion": "The comparison with ∞ expresses finiteness of the whole nonnegative half-line integral, equivalently of the arc-length integral along C.",
+      "definitions": "The extended nonnegative Lebesgue integral over Set.Ici 0 uses arc-length time. Away from zeros the reciprocal of the positive norm power is the displayed inverse power.",
+      "dependencies": "The encoding uses Mathlib's restricted Lebesgue lintegral, Real.rpow, ENNReal.ofReal and the extended reciprocal.",
+      "hypotheses": "Continuity of f and γ gives the continuous norm of their composition. The real power and extended reciprocal give a measurable nonnegative integrand for positive λ′.",
+      "nonvacuity": "The positive real ray for the complex exponential reduces the integrand to e to the power −λ′t and gives a finite integral for every λ′>0.",
+      "quantifiers": "After a single arc-length path is chosen, the strict finiteness inequality is required for each real λ′ with λ′ > 0.",
+      "scope_and_credit": "The displayed formula is Erdős's IV.6.3. The later unsigned note gives this inverse-power integral on the common tail in Remark 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extended integral handles infinite values on null sets and detects nonintegrable accumulation near a zero at the given exponent.",
+      "clause": "zero-value",
+      "conclusion": "The integrand agrees with the manuscript's extended value at a zero and remains subject to finiteness of the integrated measure.",
+      "definitions": "For positive λ′, Real.rpow 0 λ′ is zero. Converting to ENNReal and taking its reciprocal gives ∞.",
+      "dependencies": "Real.rpow at zero for positive exponent and the ENNReal inverse at zero implement the exact singular-value convention.",
+      "hypotheses": "Strict positivity of λ′ is the assumption needed for the zero-base power in the encoded integrand.",
+      "nonvacuity": "The convention is consistent with zero-free examples and lets the integral decide which witnesses meeting zeros can satisfy a specified exponent.",
+      "quantifiers": "The zero-value convention applies for every time with f(γ(t))=0 and each of the positively quantified exponents.",
+      "scope_and_credit": "The zero convention specifies how the inverse power is read. The proof cited in Remark 5 can select one common tail where the truncation is inactive.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d0a42c3d71cad40082ab5d8c259a6532ebe9a38762d2d3ccccd4c1ff038b5f8",
+  "repository": "lean4human/L4H-20261216-130728-8D82-EntireFunctionHasOnePathForAllInversePowerIntegrals",
+  "reviewer_operation": "site-review-HpKZLUuYOsRyHXWXkXt3SNuT0pcs-lqzRaAmNl0_xF8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1961 年原刊第 249 页第 IV 节第 6 项在 IV.6.2 给出 Huber 的逐指数结论，随后单独提出 IV.6.3，问 C 能否独立于 λ 对每个 λ>0 给出有限弧长积分。第 73 页的 1982 年重述在式（1）后确认同一量词顺序。第 3 版双语冻结陈述保留整且非多项式的 f、连续逃逸且局部可求长的单一路径和对所有正实指数的有限性。按弧长重参数化与半轴积分保留路径及积分的含义。定义、假设和结论由六条原样摘录覆盖。相邻的增长与长度问题有各自陈述。",
+  "source_digest": "0680e0d772f51326ad34dfb77351197c2207e4d4a39e7bd89245318664f1fbcf",
+  "target_id": "proposition"
+}
